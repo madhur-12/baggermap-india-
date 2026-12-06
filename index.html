@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BaggerMap India — NSE Supply-Chain &amp; Peter Lynch Screener</title>
+  <meta name="description" content="Explore Indian NSE supply-chain ecosystems and screen hidden picks-and-shovels stocks using Peter Lynch's One Up On Wall Street framework." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0f19',
+            surface: '#111827',
+            card: '#131c2e',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #0b0f19; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 9999px;
+      background: #1e293b;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      height: 15px;
+      width: 15px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #0b0f19;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.45);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Subtle terminal grid backdrop */
+    .subtle-grid {
+      background-image: linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      
+      <!-- Brand Identity -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold text-base sm:text-lg tracking-tight text-white">BaggerMap India</span>
+              <span class="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">NSE · LYNCH V1</span>
+            </div>
+            <p class="text-xs text-slate-400 hidden sm:block">Supply-Chain Ecosystems &amp; One Up On Wall Street Screener</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Main Navigation Tabs -->
+      <nav class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800 overflow-x-auto" aria-label="Main Tabs">
+        <button data-tab="ecosystem" class="tab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+          1. Ecosystem Map
+        </button>
+        <button data-tab="screener" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap text-slate-400 hover:text-slate-100 border border-transparent">
+          2. Lynch Buy-Zone Screener
+        </button>
+        <button data-tab="evaluator" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap text-slate-400 hover:text-slate-100 border border-transparent">
+          3. Street-Level Evaluator
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: ECOSYSTEM MAP (SUPPLY-CHAIN EXPLORER & LYNCH PICKS)            -->
+    <!-- ===================================================================== -->
+    <section id="tab-ecosystem" class="tab-panel space-y-6">
+      
+      <!-- Header & Ecosystem Pills -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-white">Indian Supply-Chain Ecosystem Map</h1>
+            <p class="text-xs sm:text-sm text-slate-400">Start with an everyday Indian mega-trend, then trace down to the hidden "Picks &amp; Shovels" suppliers passing Peter Lynch's PEG &amp; balance-sheet rules.</p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] font-mono text-slate-400 shrink-0">
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Buy Zone</span>
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Watchlist</span>
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-400"></span> Priced High</span>
+          </div>
+        </div>
+
+        <!-- 4 Selectable Ecosystem Pills -->
+        <div id="ecosystem-pills" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Two-Column Workspace: Supply Chain Visual (Left 7 cols) + Deep-Dive Panel (Right 5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Visual Two-Tier Supply Chain Map -->
+        <div class="lg:col-span-7 bg-surface/80 border border-slate-800 rounded-2xl p-4 sm:p-5 subtle-grid space-y-5">
+          
+          <!-- Tier 1: End-Market Brands -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-slate-800 text-slate-300 border border-slate-700">TIER 1 · END-MARKET BRANDS</span>
+                <span class="text-xs text-slate-400 hidden sm:inline">What everyone sees on the street</span>
+              </div>
+              <span id="tier1-count" class="text-[11px] font-mono text-slate-500"></span>
+            </div>
+            <div id="tier1-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Visual Supply-Chain Connector -->
+          <div class="flex flex-col items-center justify-center py-1">
+            <div class="w-px h-5 bg-gradient-to-b from-slate-700 to-emerald-500/60"></div>
+            <div class="px-3.5 py-1 rounded-full bg-obsidian border border-emerald-500/35 text-[11px] font-mono text-emerald-300 flex items-center gap-2 shadow-sm">
+              <span>↓</span>
+              <span>SUPPLIED BY HIDDEN PICKS &amp; SHOVELS ECOSYSTEM</span>
+              <span>↓</span>
+            </div>
+            <div class="w-px h-5 bg-gradient-to-b from-emerald-500/60 to-slate-700"></div>
+          </div>
+
+          <!-- Tier 2: Picks & Shovels Suppliers -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">TIER 2 · PICKS &amp; SHOVELS SUPPLIERS</span>
+                <span class="text-xs text-slate-400 hidden sm:inline">The Peter Lynch hunting ground</span>
+              </div>
+              <span id="tier2-count" class="text-[11px] font-mono text-slate-500"></span>
+            </div>
+            <div id="tier2-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Peter Lynch Deep-Dive Panel (Sticky on Desktop) -->
+        <div id="ecosystem-detail-panel" class="lg:col-span-5 bg-surface border border-slate-800 rounded-2xl p-5 sticky top-24 shadow-xl">
+          <!-- Populated dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: LYNCH BUY-ZONE SCREENER                                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-screener" class="tab-panel hidden space-y-5">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-white">Peter Lynch Buy-Zone Screener</h1>
+          <p class="text-xs sm:text-sm text-slate-400">Filter all 24 NSE ecosystem stocks by PEG Ratio, Debt-to-Equity, Lynch Category, and Supply-Chain Tier. Click any row for its 2-Minute Story.</p>
+        </div>
+        <button id="screener-reset-btn" class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-mono text-slate-300 hover:text-white bg-slate-900 border border-slate-700 transition">
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- Interactive Filter Bar -->
+      <div class="bg-surface border border-slate-800 rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+        
+        <!-- Ecosystem Dropdown -->
+        <div>
+          <label for="filter-ecosystem" class="block text-[11px] font-mono uppercase text-slate-400 mb-1.5">Ecosystem</label>
+          <select id="filter-ecosystem" class="w-full bg-obsidian border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+            <option value="ALL">All Ecosystems (4)</option>
+            <option value="EV & Mobility">EV &amp; Mobility Supply Chain</option>
+            <option value="Power & Data Centers">Power Grid &amp; Data Centers</option>
+            <option value="EMS & Semis">Electronics (EMS) &amp; Semis</option>
+            <option value="Defense & Railways">Defense &amp; Railways</option>
+          </select>
+        </div>
+
+        <!-- Lynch Category Dropdown -->
+        <div>
+          <label for="filter-category" class="block text-[11px] font-mono uppercase text-slate-400 mb-1.5">Lynch Category</label>
+          <select id="filter-category" class="w-full bg-obsidian border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+            <option value="ALL">All Categories</option>
+            <option value="Fast Grower">Fast Grower (20%+ EPS)</option>
+            <option value="Stalwart">Stalwart (10-18% EPS)</option>
+            <option value="Cyclical">Cyclical</option>
+            <option value="Turnaround">Turnaround</option>
+          </select>
+        </div>
+
+        <!-- Max PEG Ratio Slider -->
+        <div>
+          <div class="flex justify-between items-center text-[11px] font-mono mb-1.5">
+            <span class="uppercase text-slate-400">Max PEG Ratio</span>
+            <span id="filter-peg-val" class="text-emerald-400 font-bold">3.00</span>
+          </div>
+          <input id="filter-peg" type="range" min="0.5" max="3.0" step="0.1" value="3.0" class="w-full" />
+        </div>
+
+        <!-- Max Debt/Equity Slider -->
+        <div>
+          <div class="flex justify-between items-center text-[11px] font-mono mb-1.5">
+            <span class="uppercase text-slate-400">Max Debt / Equity</span>
+            <span id="filter-de-val" class="text-emerald-400 font-bold">2.00</span>
+          </div>
+          <input id="filter-de" type="range" min="0.0" max="2.0" step="0.1" value="2.0" class="w-full" />
+        </div>
+
+        <!-- Picks & Shovels Toggle -->
+        <div class="flex items-center justify-between bg-obsidian border border-slate-800 rounded-lg px-3 py-2">
+          <span class="text-xs text-slate-300 font-medium">Picks &amp; Shovels Only</span>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="filter-picks-only" type="checkbox" class="sr-only peer" />
+            <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+          </label>
+        </div>
+
+      </div>
+
+      <!-- Ranked Screener Table -->
+      <div class="bg-surface border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+        <div class="px-5 py-3 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+          <span id="screener-result-count">Showing 24 NSE Stocks</span>
+          <span>Click column headers to sort · Click any row for Deep-Dive</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-obsidian/80 border-b border-slate-800 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                <th class="py-3 px-4 cursor-pointer hover:text-white" onclick="sortScreener('ticker')">Ticker</th>
+                <th class="py-3 px-3">Ecosystem</th>
+                <th class="py-3 px-3">Tier</th>
+                <th class="py-3 px-3">Lynch Category</th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-white" onclick="sortScreener('pe')">P/E</th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-white" onclick="sortScreener('epsGrowth3Y')">3Y EPS %</th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-white" onclick="sortScreener('peg')">PEG ↓</th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-white" onclick="sortScreener('debtToEquity')">D/E</th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-white" onclick="sortScreener('lynchScore')">Lynch Score</th>
+                <th class="py-3 px-4 text-right">Signal</th>
+              </tr>
+            </thead>
+            <tbody id="screener-tbody" class="divide-y divide-slate-800/70 text-xs">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: STREET-LEVEL EVALUATOR ("INVEST IN WHAT YOU KNOW")             -->
+    <!-- ===================================================================== -->
+    <section id="tab-evaluator" class="tab-panel hidden space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-white">Street-Level Evaluator ("Invest in What You Know")</h1>
+          <p class="text-xs sm:text-sm text-slate-400">Spotted a booming brand on campus, at a mall, or on the highway? Plug its numbers from Screener.in here to run Peter Lynch's exact checklist.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="loadEvaluatorPreset('fast')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 transition">Example: Fast Grower</button>
+          <button onclick="loadEvaluatorPreset('hype')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-rose-500/10 text-rose-300 border border-rose-500/30 hover:bg-rose-500/20 transition">Example: Overpriced Hype</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Input Form (6 cols) -->
+        <div class="lg:col-span-6 bg-surface border border-slate-800 rounded-2xl p-5 space-y-4">
+          <h2 class="text-sm font-mono uppercase tracking-wider text-slate-300 border-b border-slate-800 pb-2">1. Enter Company Fundamentals</h2>
+
+          <div>
+            <label for="eval-name" class="block text-xs text-slate-300 mb-1">Company Name or NSE Ticker</label>
+            <input id="eval-name" type="text" value="Trent Ltd (Zudio)" placeholder="e.g., Zudio / Trent, Kaynes, Varun Beverages" class="w-full bg-obsidian border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="eval-pe" class="block text-xs text-slate-300 mb-1">P/E Ratio</label>
+              <input id="eval-pe" type="number" step="0.1" min="1" value="28" class="w-full bg-obsidian border border-slate-700 rounded-lg px-3.5 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label for="eval-growth" class="block text-xs text-slate-300 mb-1">3-Year EPS Growth (%)</label>
+              <input id="eval-growth" type="number" step="0.5" min="-50" value="32" class="w-full bg-obsidian border border-slate-700 rounded-lg px-3.5 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label for="eval-div" class="block text-xs text-slate-300 mb-1">Dividend Yield (%)</label>
+              <input id="eval-div" type="number" step="0.1" min="0" value="0.5" class="w-full bg-obsidian border border-slate-700 rounded-lg px-3.5 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label for="eval-de" class="block text-xs text-slate-300 mb-1">Debt-to-Equity Ratio</label>
+              <input id="eval-de" type="number" step="0.05" min="0" value="0.22" class="w-full bg-obsidian border border-slate-700 rounded-lg px-3.5 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="eval-inst" class="text-slate-300">Institutional Ownership (FII + DII %)</label>
+              <span id="eval-inst-val" class="font-mono text-emerald-400">24%</span>
+            </div>
+            <input id="eval-inst" type="range" min="0" max="85" value="24" class="w-full" />
+            <p class="text-[11px] text-slate-500 mt-1">Lynch prefers &lt;35% institutional ownership so Dalal Street hasn't fully crowded the trade yet.</p>
+          </div>
+        </div>
+
+        <!-- Live Lynch Verdict & Gauge (6 cols) -->
+        <div id="evaluator-output" class="lg:col-span-6 bg-surface border border-slate-800 rounded-2xl p-5 space-y-5">
+          <!-- Populated dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Drawer for Screener Row Deep-Dive -->
+  <div id="stock-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-slate-700 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 relative shadow-2xl">
+      <button onclick="closeStockModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-mono text-sm">✕</button>
+      <div id="stock-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-obsidian/90 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p class="text-center sm:text-left leading-relaxed">
+        BaggerMap India is an educational quantitative research tool modeled on Peter Lynch's <em>One Up On Wall Street</em>. Reference figures are illustrative for V1; connect live NSE data for production. Not SEBI-registered investment advice.
+      </p>
+      <span class="font-mono text-[11px] text-slate-600 shrink-0">BAGGERMAP INDIA · V1.0</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CURATED NSE SUPPLY-CHAIN DATASET (24 STOCKS ACROSS 4 ECOSYSTEMS)
+    // =========================================================================
+    const ECOSYSTEMS = [
+      {
+        id: "EV & Mobility",
+        title: "EV & Mobility Supply Chain",
+        subtitle: "Drivetrains, lighting, software & batteries",
+        icon: "⚡"
+      },
+      {
+        id: "Power & Data Centers",
+        title: "Power Grid & Data Centers",
+        subtitle: "Transformers, backup power & HV conductors",
+        icon: "🔌"
+      },
+      {
+        id: "EMS & Semis",
+        title: "Electronics (EMS) & Semis",
+        subtitle: "Make-in-India PCBs, OSAT & contract assembly",
+        icon: "💾"
+      },
+      {
+        id: "Defense & Railways",
+        title: "Defense & Railways",
+        subtitle: "Radars, explosives, wagons & avionics",
+        icon: "🛡️"
+      }
+    ];
+
+    const RAW_STOCKS = [
+      // --- 1. EV & MOBILITY ---
+      {
+        ticker: "TATAMOTORS", name: "Tata Motors Ltd", ecosystem: "EV & Mobility", tier: "End-Market",
+        role: "India EV Passenger Market Leader & JLR", price: 812, lynchCategory: "Cyclical",
+        pe: 10.8, epsGrowth3Y: 22.0, divYield: 0.7, debtToEquity: 1.05, opMargin: 13.8, instOwnership: 36,
+        whyWins: "Commands dominant Indian passenger EV market share with vertically integrated battery & charging ecosystem.",
+        thesisKiller: "Global luxury auto cyclicality at JLR and rising domestic EV competition compressing margins."
+      },
+      {
+        ticker: "OLAELEC", name: "Ola Electric Mobility", ecosystem: "EV & Mobility", tier: "End-Market",
+        role: "2-Wheeler EV Brand & Gigafactory", price: 84, lynchCategory: "Turnaround",
+        pe: 0, epsGrowth3Y: -12.0, divYield: 0.0, debtToEquity: 1.45, opMargin: -14.2, instOwnership: 14,
+        whyWins: "Aggressive D2C distribution and in-house cell manufacturing could lower scooter BOM costs long term.",
+        thesisKiller: "Persistent net losses, service-center execution issues, and legacy OEMs (Bajaj/TVS) aggressively taking share."
+      },
+      {
+        ticker: "SONACOMS", name: "Sona BLW Precision", ecosystem: "EV & Mobility", tier: "Picks & Shovels",
+        role: "EV Differential Gears & Traction Motors", price: 642, lynchCategory: "Fast Grower",
+        pe: 58.0, epsGrowth3Y: 31.0, divYield: 0.5, debtToEquity: 0.09, opMargin: 27.9, instOwnership: 58,
+        whyWins: "Global pure-play EV powertrain supplier with 28% EBITDA margins and a massive multi-year EV order book.",
+        thesisKiller: "Global EV adoption slowdown in Europe/US or rich valuation multiple compression."
+      },
+      {
+        ticker: "UNOMINDA", name: "Uno Minda Ltd", ecosystem: "EV & Mobility", tier: "Picks & Shovels",
+        role: "Switches, LED Lighting, Alloy Wheels & EV Controllers", price: 985, lynchCategory: "Fast Grower",
+        pe: 54.0, epsGrowth3Y: 34.0, divYield: 0.2, debtToEquity: 0.34, opMargin: 11.4, instOwnership: 26,
+        whyWins: "Kit value per vehicle doubles as Indian 2W/4W shift to EVs and premium features, regardless of which brand wins.",
+        thesisKiller: "High capex intensity and rich P/E leaving little room for a quarter of flat auto volumes."
+      },
+      {
+        ticker: "KPITTECH", name: "KPIT Technologies", ecosystem: "EV & Mobility", tier: "Picks & Shovels",
+        role: "Software-Defined Vehicle (SDV) & Autonomous Code", price: 1420, lynchCategory: "Fast Grower",
+        pe: 48.0, epsGrowth3Y: 42.0, divYield: 0.4, debtToEquity: 0.05, opMargin: 20.6, instOwnership: 39,
+        whyWins: "Pure-play automotive software partner to top global OEMs with net-cash balance sheet and PEG near 1.1.",
+        thesisKiller: "European automaker R&D budget cuts delaying software-defined vehicle platform rollouts."
+      },
+      {
+        ticker: "EXIDEIND", name: "Exide Industries", ecosystem: "EV & Mobility", tier: "Picks & Shovels",
+        role: "Lead-Acid Dominance + Lithium-Ion Cell Plant", price: 438, lynchCategory: "Stalwart",
+        pe: 34.0, epsGrowth3Y: 16.0, divYield: 0.5, debtToEquity: 0.08, opMargin: 11.8, instOwnership: 31,
+        whyWins: "Cash-cow replacement battery business funds its pioneering Indian Lithium-Ion gigafactory with near-zero debt.",
+        thesisKiller: "Execution delays or low yield rates in commercializing Lithium-Ion cells against Chinese imports."
+      },
+      {
+        ticker: "GABRIEL", name: "Gabriel India Ltd", ecosystem: "EV & Mobility", tier: "Picks & Shovels",
+        role: "EV Suspensions, Shock Absorbers & Sunroofs", price: 472, lynchCategory: "Fast Grower",
+        pe: 29.5, epsGrowth3Y: 28.0, divYield: 0.9, debtToEquity: 0.04, opMargin: 8.9, instOwnership: 19,
+        whyWins: "Classic Lynch hidden gem: debt-free, low institutional crowding (19%), and expanding into high-margin sunroofs & EV 2W suspensions.",
+        thesisKiller: "Raw material steel/aluminum inflation or heavy dependence on a few domestic OEMs."
+      },
+
+      // --- 2. POWER GRID & DATA CENTERS ---
+      {
+        ticker: "TATAPOWER", name: "Tata Power Co.", ecosystem: "Power & Data Centers", tier: "End-Market",
+        role: "Integrated Utility, Solar Rooftops & EV Charging", price: 418, lynchCategory: "Stalwart",
+        pe: 33.5, epsGrowth3Y: 19.0, divYield: 0.5, debtToEquity: 1.52, opMargin: 18.2, instOwnership: 25,
+        whyWins: "Full-stack Indian power transition leader across solar manufacturing, distribution, and EV charging.",
+        thesisKiller: "Elevated Debt-to-Equity (1.52) makes it sensitive to higher interest rates and regulatory tariff delays."
+      },
+      {
+        ticker: "NTPC", name: "NTPC Ltd", ecosystem: "Power & Data Centers", tier: "End-Market",
+        role: "India's Base-Load Power & Green Energy Anchor", price: 372, lynchCategory: "Stalwart",
+        pe: 17.4, epsGrowth3Y: 14.5, divYield: 2.1, debtToEquity: 1.44, opMargin: 28.5, instOwnership: 44,
+        whyWins: "Regulated cost-plus ROE model guarantees steady cash flows while NTPC Green unlocks renewable growth.",
+        thesisKiller: "High balance-sheet leverage and slower-than-expected thermal-to-renewable transition."
+      },
+      {
+        ticker: "APARINDS", name: "Apar Industries", ecosystem: "Power & Data Centers", tier: "Picks & Shovels",
+        role: "High-Voltage Conductors, Transformer Oils & Cables", price: 8950, lynchCategory: "Fast Grower",
+        pe: 39.0, epsGrowth3Y: 41.0, divYield: 0.6, debtToEquity: 0.14, opMargin: 9.8, instOwnership: 29,
+        whyWins: "Global leader in specialty conductors & renewable cables; every new data center and solar park needs Apar's wires (PEG < 1.0).",
+        thesisKiller: "US/Europe grid capex slowdown or sudden copper/aluminum inventory write-downs."
+      },
+      {
+        ticker: "CUMMINSIND", name: "Cummins India", ecosystem: "Power & Data Centers", tier: "Picks & Shovels",
+        role: "High-Horsepower Backup Generators for Data Centers", price: 3410, lynchCategory: "Fast Grower",
+        pe: 46.0, epsGrowth3Y: 32.0, divYield: 1.1, debtToEquity: 0.02, opMargin: 19.8, instOwnership: 41,
+        whyWins: "Undisputed leader in CPCB-IV+ backup power gensets required by every hyperscale AI data center in India, with zero debt.",
+        thesisKiller: "Export demand softness or valuation multiple contraction if data center commissioning pauses."
+      },
+      {
+        ticker: "ABB", name: "ABB India Ltd", ecosystem: "Power & Data Centers", tier: "Picks & Shovels",
+        role: "Electrification, Switchgear & Industrial Automation", price: 7240, lynchCategory: "Fast Grower",
+        pe: 78.0, epsGrowth3Y: 45.0, divYield: 0.4, debtToEquity: 0.01, opMargin: 18.4, instOwnership: 19,
+        whyWins: "Cash-rich MNC parent technology moat capturing India's grid automation and factory electrification wave.",
+        thesisKiller: "Priced for perfection at 78x P/E; even a slight dip in order inflows can trigger a sharp de-rating."
+      },
+      {
+        ticker: "TECHNOE", name: "Techno Electric & Engg", ecosystem: "Power & Data Centers", tier: "Picks & Shovels",
+        role: "High-Voltage Substations, Smart Meters & Data Centers", price: 1485, lynchCategory: "Fast Grower",
+        pe: 38.0, epsGrowth3Y: 36.0, divYield: 0.5, debtToEquity: 0.03, opMargin: 14.6, instOwnership: 24,
+        whyWins: "Debt-free EPC specialist with record substation order book and direct entry into edge data centers (PEG ~1.05).",
+        thesisKiller: "EPC execution bottlenecks or state utility payment delays."
+      },
+      {
+        ticker: "CGPOWER", name: "CG Power & Industrial", ecosystem: "Power & Data Centers", tier: "Picks & Shovels",
+        role: "Power Transformers, Motors & OSAT Semis", price: 718, lynchCategory: "Fast Grower",
+        pe: 92.0, epsGrowth3Y: 38.0, divYield: 0.2, debtToEquity: 0.04, opMargin: 14.9, instOwnership: 27,
+        whyWins: "Murugappa Group turnaround powerhouse dominating industrial motors and expanding into semiconductor OSAT.",
+        thesisKiller: "Extreme 92x P/E (PEG > 2.4) prices in years of flawless execution ahead of actual earnings."
+      },
+
+      // --- 3. ELECTRONICS (EMS) & SEMIS ---
+      {
+        ticker: "DIXON", name: "Dixon Technologies", ecosystem: "EMS & Semis", tier: "End-Market",
+        role: "India's Largest Smartphone & Electronics Assembler", price: 15800, lynchCategory: "Fast Grower",
+        pe: 112.0, epsGrowth3Y: 48.0, divYield: 0.1, debtToEquity: 0.28, opMargin: 4.1, instOwnership: 45,
+        whyWins: "Unmatched scale in PLI-backed smartphone, laptop, and TV manufacturing for global consumer brands.",
+        thesisKiller: "Thin 4% operating margins and sky-high 112x P/E leave zero margin of safety if PLI incentives taper."
+      },
+      {
+        ticker: "KAYNES", name: "Kaynes Technology", ecosystem: "EMS & Semis", tier: "Picks & Shovels",
+        role: "Complex Industrial/Auto PCBs & OSAT Chip Packaging", price: 5420, lynchCategory: "Fast Grower",
+        pe: 98.0, epsGrowth3Y: 62.0, divYield: 0.0, debtToEquity: 0.18, opMargin: 14.2, instOwnership: 32,
+        whyWins: "High-margin, complex box-build electronics (aerospace, EVs, railways) plus India's first private OSAT chip facility.",
+        thesisKiller: "Working capital stretch and high valuation multiple if OSAT ramp-up faces technical delays."
+      },
+      {
+        ticker: "SYRMA", name: "Syrma SGS Technology", ecosystem: "EMS & Semis", tier: "Picks & Shovels",
+        role: "RFID, Industrial PCBs & Healthcare Electronics", price: 528, lynchCategory: "Fast Grower",
+        pe: 44.0, epsGrowth3Y: 39.0, divYield: 0.3, debtToEquity: 0.29, opMargin: 7.4, instOwnership: 17,
+        whyWins: "Under-owned EMS supplier (17% institutional) shifting mix toward higher-margin industrial & automotive PCBs (PEG ~1.13).",
+        thesisKiller: "Margin dilution if lower-margin consumer electronics outpace industrial orders."
+      },
+      {
+        ticker: "AVALON", name: "Avalon Technologies", ecosystem: "EMS & Semis", tier: "Picks & Shovels",
+        role: "Clean-Energy, Rail & Aerospace Box-Build EMS", price: 765, lynchCategory: "Turnaround",
+        pe: 64.0, epsGrowth3Y: 26.0, divYield: 0.0, debtToEquity: 0.25, opMargin: 9.2, instOwnership: 21,
+        whyWins: "Dual US-India manufacturing footprint recovering sharply as US clean-tech inventory destocking concludes.",
+        thesisKiller: "US client concentration risk and tariff uncertainty."
+      },
+      {
+        ticker: "AMBER", name: "Amber Enterprises", ecosystem: "EMS & Semis", tier: "Picks & Shovels",
+        role: "AC Components, Bare PCBs & Railway HVAC", price: 6120, lynchCategory: "Fast Grower",
+        pe: 72.0, epsGrowth3Y: 33.0, divYield: 0.0, debtToEquity: 0.68, opMargin: 7.8, instOwnership: 37,
+        whyWins: "Transitioning from seasonal AC contract assembly into year-round bare PCB and railway subsystem manufacturing.",
+        thesisKiller: "Seasonal weather dependency and elevated debt compared to pure-play EMS peers."
+      },
+
+      // --- 4. DEFENSE & RAILWAYS ---
+      {
+        ticker: "HAL", name: "Hindustan Aeronautics", ecosystem: "Defense & Railways", tier: "End-Market",
+        role: "Fighter Jets, Helicopters & Aero Engines", price: 4420, lynchCategory: "Fast Grower",
+        pe: 34.0, epsGrowth3Y: 29.0, divYield: 0.8, debtToEquity: 0.00, opMargin: 29.5, instOwnership: 21,
+        whyWins: "Zero-debt monopoly with a ₹94,000+ Cr order book, 29% margins, and PEG of 1.17—rare for a defense prime.",
+        thesisKiller: "GE jet engine supply-chain delays slowing Tejas Mk1A delivery schedules."
+      },
+      {
+        ticker: "RVNL", name: "Rail Vikas Nigam Ltd", ecosystem: "Defense & Railways", tier: "End-Market",
+        role: "Railway Tracks, Metro & Electrification EPC", price: 448, lynchCategory: "Cyclical",
+        pe: 62.0, epsGrowth3Y: 18.0, divYield: 0.5, debtToEquity: 0.65, opMargin: 6.1, instOwnership: 11,
+        whyWins: "Massive sovereign railway capex beneficiary expanding into metro and international rail projects.",
+        thesisKiller: "Thin 6% EPC margins trading at 62x P/E (PEG > 3.4)—classic retail momentum crowding."
+      },
+      {
+        ticker: "BEL", name: "Bharat Electronics", ecosystem: "Defense & Railways", tier: "Picks & Shovels",
+        role: "Defense Radars, Electronic Warfare & Avionics", price: 304, lynchCategory: "Fast Grower",
+        pe: 42.0, epsGrowth3Y: 27.0, divYield: 0.7, debtToEquity: 0.01, opMargin: 25.4, instOwnership: 39,
+        whyWins: "The ultimate defense electronics picks-and-shovels play: every Indian ship, tank, and jet uses BEL radars & comms.",
+        thesisKiller: "Slowdown in Indian Ministry of Defense budget outlays or delayed order conversions."
+      },
+      {
+        ticker: "SOLARINDS", name: "Solar Industries India", ecosystem: "Defense & Railways", tier: "Picks & Shovels",
+        role: "Industrial Explosives, Pinaka Rockets & Drones", price: 10250, lynchCategory: "Fast Grower",
+        pe: 84.0, epsGrowth3Y: 37.0, divYield: 0.1, debtToEquity: 0.31, opMargin: 24.8, instOwnership: 22,
+        whyWins: "Private-sector ammunition & loitering munition leader with global mining cash flows funding high-margin defense.",
+        thesisKiller: "Rich 84x multiple vulnerable to any pause in defense export orders."
+      },
+      {
+        ticker: "TITAGARH", name: "Titagarh Rail Systems", ecosystem: "Defense & Railways", tier: "Picks & Shovels",
+        role: "Freight Wagons, Vande Bharat & Metro Coaches", price: 1210, lynchCategory: "Fast Grower",
+        pe: 46.0, epsGrowth3Y: 52.0, divYield: 0.1, debtToEquity: 0.16, opMargin: 11.7, instOwnership: 26,
+        whyWins: "India's premier private wagon & passenger coach builder with strong execution, low debt, and PEG under 0.90.",
+        thesisKiller: "Wheelset supply bottlenecks or cyclical slowdown in Indian Railways freight wagon tenders."
+      },
+      {
+        ticker: "DATAPATTNS", name: "Data Patterns (India)", ecosystem: "Defense & Railways", tier: "Picks & Shovels",
+        role: "Indigenous Radars, Avionics & Satellite Electronics", price: 2380, lynchCategory: "Fast Grower",
+        pe: 68.0, epsGrowth3Y: 35.0, divYield: 0.3, debtToEquity: 0.00, opMargin: 41.2, instOwnership: 24,
+        whyWins: "Debt-free IP-driven defense electronics specialist boasting extraordinary 41% operating margins.",
+        thesisKiller: "Lumpy quarterly revenue recognition and high receivable days from government defense labs."
+      }
+    ];
+
+    // =========================================================================
+    // 2. PETER LYNCH SCORING ENGINE
+    // =========================================================================
+    function enrichStock(s) {
+      // Standard PEG = P/E ÷ 3Y EPS Growth
+      const peg = (s.pe > 0 && s.epsGrowth3Y > 0) ? Number((s.pe / s.epsGrowth3Y).toFixed(2)) : 9.99;
+
+      // Signal Verdict Rules
+      let verdict = "PRICED FOR PERFECTION";
+      let verdictClass = "bg-rose-500/15 text-rose-300 border-rose-500/35";
+      let dotColor = "bg-rose-400";
+
+      if (peg <= 1.2 && s.debtToEquity < 0.5 && s.epsGrowth3Y > 0) {
+        verdict = "LYNCH BUY ZONE";
+        verdictClass = "bg-emerald-500/15 text-emerald-300 border-emerald-500/40";
+        dotColor = "bg-emerald-400";
+      } else if (peg <= 2.0 && s.debtToEquity < 1.2 && s.epsGrowth3Y > 0) {
+        verdict = "FAIR / WATCHLIST";
+        verdictClass = "bg-amber-500/15 text-amber-300 border-amber-500/35";
+        dotColor = "bg-amber-400";
+      }
+
+      // Compute 0-100 Peter Lynch Composite Score
+      let pegPoints = 0;
+      if (peg <= 0.9) pegPoints = 42;
+      else if (peg <= 1.2) pegPoints = 36;
+      else if (peg <= 1.6) pegPoints = 26;
+      else if (peg <= 2.2) pegPoints = 16;
+      else pegPoints = 6;
+
+      const debtPoints = s.debtToEquity <= 0.15 ? 22 : (s.debtToEquity <= 0.5 ? 17 : (s.debtToEquity <= 1.0 ? 10 : 3));
+      const marginPoints = Math.min(18, Math.max(0, Math.round(s.opMargin * 0.6)));
+      // Lynch bonus for lower institutional crowding (<35%)
+      const crowdPoints = s.instOwnership <= 25 ? 18 : (s.instOwnership <= 38 ? 13 : 7);
+
+      const lynchScore = Math.min(99, Math.max(12, pegPoints + debtPoints + marginPoints + crowdPoints));
+
+      return { ...s, peg, verdict, verdictClass, dotColor, lynchScore };
+    }
+
+    const STOCKS = RAW_STOCKS.map(enrichStock);
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      activeTab: 'ecosystem',
+      selectedEcosystem: 'EV & Mobility',
+      selectedTicker: 'GABRIEL',
+      screener: {
+        ecosystem: 'ALL',
+        category: 'ALL',
+        maxPeg: 3.0,
+        maxDe: 2.0,
+        picksOnly: false,
+        sortBy: 'lynchScore',
+        sortDir: 'desc'
+      }
+    };
+
+    // =========================================================================
+    // 4. RENDER: ECOSYSTEM MAP TAB
+    // =========================================================================
+    function renderEcosystemPills() {
+      const container = document.getElementById('ecosystem-pills');
+      container.innerHTML = ECOSYSTEMS.map(eco => {
+        const ecoStocks = STOCKS.filter(s => s.ecosystem === eco.id);
+        const buyCount = ecoStocks.filter(s => s.verdict === 'LYNCH BUY ZONE').length;
+        const isActive = state.selectedEcosystem === eco.id;
+
+        return `
+          <button onclick="selectEcosystem('${eco.id}')" class="text-left p-3.5 rounded-xl border transition-all ${isActive ? 'bg-emerald-500/10 border-emerald-500/50 shadow-lg shadow-emerald-500/5' : 'bg-surface border-slate-800 hover:border-slate-700'}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-base">${eco.icon}</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${buyCount > 0 ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}">
+                ${buyCount} BUY ZONE
+              </span>
+            </div>
+            <div class="text-xs sm:text-sm font-semibold ${isActive ? 'text-white' : 'text-slate-200'}">${eco.title}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${eco.subtitle}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSupplyChainCards() {
+      const ecoStocks = STOCKS.filter(s => s.ecosystem === state.selectedEcosystem);
+      const tier1 = ecoStocks.filter(s => s.tier === 'End-Market');
+      const tier2 = ecoStocks.filter(s => s.tier === 'Picks & Shovels');
+
+      document.getElementById('tier1-count').textContent = `${tier1.length} Brand${tier1.length > 1 ? 's' : ''}`;
+      document.getElementById('tier2-count').textContent = `${tier2.length} Suppliers`;
+
+      const cardHTML = (s) => {
+        const isSelected = s.ticker === state.selectedTicker;
+        const pegDisplay = s.peg === 9.99 ? 'N/A' : s.peg.toFixed(2);
+        return `
+          <div onclick="selectStock('${s.ticker}')" class="cursor-pointer p-3.5 rounded-xl border transition-all ${isSelected ? 'bg-card border-emerald-400 ring-1 ring-emerald-400/40 shadow-md' : 'bg-obsidian/90 border-slate-800 hover:border-slate-600'}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full ${s.dotColor}"></span>
+                  <span class="font-mono font-bold text-sm text-white">${s.ticker}</span>
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${s.role}</div>
+              </div>
+              <span class="font-mono text-xs font-semibold text-slate-200">₹${s.price.toLocaleString('en-IN')}</span>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
+              <span class="text-slate-400">PEG: <strong class="${s.peg <= 1.2 ? 'text-emerald-400' : (s.peg <= 2.0 ? 'text-amber-300' : 'text-rose-400')}">${pegDisplay}</strong></span>
+              <span class="text-slate-400">D/E: <strong class="${s.debtToEquity < 0.5 ? 'text-emerald-300' : 'text-slate-200'}">${s.debtToEquity.toFixed(2)}</strong></span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] border ${s.verdictClass}">${s.verdict === 'LYNCH BUY ZONE' ? 'BUY ZONE' : (s.verdict === 'FAIR / WATCHLIST' ? 'WATCH' : 'HIGH')}</span>
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('tier1-grid').innerHTML = tier1.map(cardHTML).join('');
+      document.getElementById('tier2-grid').innerHTML = tier2.map(cardHTML).join('');
+    }
+
+    function buildDeepDiveHTML(s) {
+      const pegDisplay = s.peg === 9.99 ? 'N/A (Loss)' : s.peg.toFixed(2);
+      const catColor = {
+        'Fast Grower': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        'Stalwart': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+        'Cyclical': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        'Turnaround': 'bg-purple-500/15 text-purple-300 border-purple-500/30'
+      }[s.lynchCategory] || 'bg-slate-800 text-slate-300';
+
+      return `
+        <div class="space-y-4">
+          <!-- Header -->
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-800">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-mono font-bold text-xl text-white">${s.ticker}</h2>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono border ${catColor}">${s.lynchCategory.toUpperCase()}</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">${s.name} · <span class="text-slate-300">${s.tier}</span></p>
+            </div>
+            <div class="text-right font-mono">
+              <div class="text-lg font-bold text-white">₹${s.price.toLocaleString('en-IN')}</div>
+              <div class="text-[11px] text-slate-400">Ref. Price</div>
+            </div>
+          </div>
+
+          <!-- Lynch Signal Verdict Banner -->
+          <div class="p-3 rounded-xl border flex items-center justify-between ${s.verdictClass}">
+            <div>
+              <div class="text-[10px] font-mono uppercase opacity-80">Peter Lynch Signal Verdict</div>
+              <div class="font-mono font-bold text-sm tracking-wide mt-0.5">${s.verdict}</div>
+            </div>
+            <div class="text-right font-mono">
+              <div class="text-[10px] opacity-80">LYNCH SCORE</div>
+              <div class="text-lg font-bold">${s.lynchScore}<span class="text-xs font-normal opacity-75">/100</span></div>
+            </div>
+          </div>
+
+          <!-- 6 Key Metrics Grid -->
+          <div class="grid grid-cols-3 gap-2.5 font-mono">
+            <div class="bg-obsidian p-2.5 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-slate-400">P/E RATIO</div>
+              <div class="text-sm font-bold text-white mt-0.5">${s.pe > 0 ? s.pe.toFixed(1) + 'x' : 'Loss'}</div>
+            </div>
+            <div class="bg-obsidian p-2.5 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-slate-400">3Y EPS GROWTH</div>
+              <div class="text-sm font-bold ${s.epsGrowth3Y >= 20 ? 'text-emerald-400' : 'text-slate-200'} mt-0.5">${s.epsGrowth3Y > 0 ? '+' : ''}${s.epsGrowth3Y.toFixed(1)}%</div>
+            </div>
+            <div class="bg-obsidian p-2.5 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-slate-400">PEG RATIO</div>
+              <div class="text-sm font-bold ${s.peg <= 1.2 ? 'text-emerald-400' : (s.peg <= 2.0 ? 'text-amber-300' : 'text-rose-400')} mt-0.5">${pegDisplay}</div>
+            </div>
+            <div class="bg-obsidian p-2.5 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-slate-400">DEBT / EQUITY</div>
+              <div class="text-sm font-bold ${s.debtToEquity < 0.5 ? 'text-emerald-400' : 'text-amber-300'} mt-0.5">${s.debtToEquity.toFixed(2)}</div>
+            </div>
+            <div class="bg-obsidian p-2.5 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-slate-400">OP. MARGIN</div>
+              <div class="text-sm font-bold text-white mt-0.5">${s.opMargin.toFixed(1)}%</div>
+            </div>
+            <div class="bg-obsidian p-2.5 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-slate-400">FII + DII OWN.</div>
+              <div class="text-sm font-bold ${s.instOwnership <= 30 ? 'text-emerald-400' : 'text-slate-200'} mt-0.5">${s.instOwnership}%</div>
+            </div>
+          </div>
+
+          <!-- The 2-Minute Story Box -->
+          <div class="bg-obsidian/90 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">The 2-Minute Story</span>
+              <span class="text-[10px] font-mono text-slate-500">${s.role}</span>
+            </div>
+            <div class="space-y-2.5 text-xs leading-relaxed">
+              <div class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+                <p class="text-slate-200"><strong class="text-white">Why It Wins:</strong> ${s.whyWins}</p>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-rose-400 font-bold mt-0.5">✕</span>
+                <p class="text-slate-300"><strong class="text-rose-300">What Kills the Thesis:</strong> ${s.thesisKiller}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEcosystemDetail() {
+      const stock = STOCKS.find(s => s.ticker === state.selectedTicker) || STOCKS[0];
+      document.getElementById('ecosystem-detail-panel').innerHTML = buildDeepDiveHTML(stock);
+    }
+
+    window.selectEcosystem = function(ecoId) {
+      state.selectedEcosystem = ecoId;
+      const ecoStocks = STOCKS.filter(s => s.ecosystem === ecoId);
+      // Auto-select top scoring Picks & Shovels stock in that ecosystem
+      const topPick = ecoStocks.filter(s => s.tier === 'Picks & Shovels').sort((a, b) => b.lynchScore - a.lynchScore)[0] || ecoStocks[0];
+      state.selectedTicker = topPick.ticker;
+      renderEcosystemPills();
+      renderSupplyChainCards();
+      renderEcosystemDetail();
+    };
+
+    window.selectStock = function(ticker) {
+      state.selectedTicker = ticker;
+      renderSupplyChainCards();
+      renderEcosystemDetail();
+    };
+
+    // =========================================================================
+    // 5. RENDER: LYNCH BUY-ZONE SCREENER TAB
+    // =========================================================================
+    function renderScreener() {
+      const f = state.screener;
+      let filtered = STOCKS.filter(s => {
+        if (f.ecosystem !== 'ALL' && s.ecosystem !== f.ecosystem) return false;
+        if (f.category !== 'ALL' && s.lynchCategory !== f.category) return false;
+        if (f.picksOnly && s.tier !== 'Picks & Shovels') return false;
+        if (s.peg > f.maxPeg && !(f.maxPeg >= 3.0 && s.peg === 9.99)) return false;
+        if (s.debtToEquity > f.maxDe) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        let valA = a[f.sortBy];
+        let valB = b[f.sortBy];
+        if (typeof valA === 'string') {
+          return f.sortDir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return f.sortDir === 'asc' ? valA - valB : valB - valA;
+      });
+
+      document.getElementById('screener-result-count').textContent = `Showing ${filtered.length} of ${STOCKS.length} NSE Stocks`;
+
+      const tbody = document.getElementById('screener-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-500 font-mono">No stocks match these strict filters. Try raising Max PEG or Max Debt/Equity.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => {
+        const pegDisplay = s.peg === 9.99 ? 'N/A' : s.peg.toFixed(2);
+        return `
+          <tr onclick="openStockModal('${s.ticker}')" class="cursor-pointer hover:bg-slate-800/50 transition-colors">
+            <td class="py-3 px-4">
+              <div class="font-mono font-bold text-white">${s.ticker}</div>
+              <div class="text-[11px] text-slate-400 truncate max-w-[140px]">${s.name}</div>
+            </td>
+            <td class="py-3 px-3 text-slate-300 whitespace-nowrap">${s.ecosystem}</td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono ${s.tier === 'Picks & Shovels' ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/25' : 'bg-slate-800 text-slate-400'}">
+                ${s.tier}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-slate-300 whitespace-nowrap">${s.lynchCategory}</td>
+            <td class="py-3 px-3 text-right font-mono text-slate-200">${s.pe > 0 ? s.pe.toFixed(1) : 'Loss'}</td>
+            <td class="py-3 px-3 text-right font-mono ${s.epsGrowth3Y >= 20 ? 'text-emerald-400' : 'text-slate-300'}">${s.epsGrowth3Y > 0 ? '+' : ''}${s.epsGrowth3Y.toFixed(1)}%</td>
+            <td class="py-3 px-3 text-right font-mono font-bold ${s.peg <= 1.2 ? 'text-emerald-400' : (s.peg <= 2.0 ? 'text-amber-300' : 'text-rose-400')}">${pegDisplay}</td>
+            <td class="py-3 px-3 text-right font-mono ${s.debtToEquity < 0.5 ? 'text-emerald-300' : 'text-slate-300'}">${s.debtToEquity.toFixed(2)}</td>
+            <td class="py-3 px-3 text-right font-mono font-bold text-white">${s.lynchScore}</td>
+            <td class="py-3 px-4 text-right">
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-semibold border whitespace-nowrap ${s.verdictClass}">
+                ${s.verdict}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.sortScreener = function(field) {
+      if (state.screener.sortBy === field) {
+        state.screener.sortDir = state.screener.sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        state.screener.sortBy = field;
+        state.screener.sortDir = field === 'peg' || field === 'debtToEquity' || field === 'pe' ? 'asc' : 'desc';
+      }
+      renderScreener();
+    };
+
+    window.openStockModal = function(ticker) {
+      const s = STOCKS.find(st => st.ticker === ticker);
+      if (!s) return;
+      document.getElementById('stock-modal-content').innerHTML = buildDeepDiveHTML(s);
+      const modal = document.getElementById('stock-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeStockModal = function() {
+      const modal = document.getElementById('stock-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    // =========================================================================
+    // 6. RENDER: STREET-LEVEL EVALUATOR TAB
+    // =========================================================================
+    function renderEvaluator() {
+      const name = document.getElementById('eval-name').value.trim() || 'Custom NSE Stock';
+      const pe = parseFloat(document.getElementById('eval-pe').value) || 0;
+      const growth = parseFloat(document.getElementById('eval-growth').value) || 0;
+      const divYield = parseFloat(document.getElementById('eval-div').value) || 0;
+      const de = parseFloat(document.getElementById('eval-de').value) || 0;
+      const inst = parseInt(document.getElementById('eval-inst').value, 10) || 0;
+      document.getElementById('eval-inst-val').textContent = `${inst}%`;
+
+      const denom = growth + divYield;
+      const adjPeg = (pe > 0 && denom > 0) ? (pe / denom) : 9.99;
+
+      // Auto-classify Lynch Category
+      let category = "Slow Grower / Asset Play";
+      if (growth >= 20) category = "Fast Grower";
+      else if (growth >= 10) category = "Stalwart";
+      else if (growth < 0) category = "Turnaround / Cyclical Trough";
+
+      // Verdict Logic
+      let verdict = "AVOID / OVERPRICED";
+      let verdictColor = "text-rose-400";
+      let badgeClass = "bg-rose-500/15 text-rose-300 border-rose-500/35";
+      let gaugeColor = "#f43f5e";
+      let summary = "Valuation is stretched relative to growth or leverage is too high for a margin of safety.";
+
+      if (adjPeg <= 1.15 && de < 0.5 && growth > 0) {
+        verdict = "LYNCH BUY ZONE";
+        verdictColor = "text-emerald-400";
+        badgeClass = "bg-emerald-500/15 text-emerald-300 border-emerald-500/40";
+        gaugeColor = "#10b981";
+        summary = "Strong Peter Lynch setup: you are paying a reasonable price for high earnings growth backed by a clean balance sheet.";
+      } else if (adjPeg <= 1.85 && de < 1.1 && growth > 0) {
+        verdict = "FAIR / WATCHLIST";
+        verdictColor = "text-amber-300";
+        badgeClass = "bg-amber-500/15 text-amber-300 border-amber-500/35";
+        gaugeColor = "#f59e0b";
+        summary = "Solid business, but valuation is near fair value. Add to your watchlist and wait for a market dip or earnings acceleration.";
+      }
+
+      // Semi-circle SVG Gauge math (0.0 to 3.0 PEG mapped to 0%..100% arc)
+      const clampedPeg = Math.min(3.0, Math.max(0.2, adjPeg));
+      // Invert so lower PEG = fuller green gauge
+      const fillRatio = 1 - ((clampedPeg - 0.2) / 2.8);
+      const dashTotal = 251.2; // pi * r (r=80)
+      const dashOffset = dashTotal * (1 - fillRatio);
+
+      document.getElementById('evaluator-output').innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div>
+            <div class="text-xs font-mono text-slate-400">LYNCH AUDIT FOR</div>
+            <h2 class="text-lg font-bold text-white">${name}</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border ${badgeClass}">${verdict}</span>
+        </div>
+
+        <!-- Visual Semi-Circle Gauge -->
+        <div class="flex flex-col items-center justify-center py-2">
+          <svg class="w-56 h-32 overflow-visible" viewBox="0 0 200 110">
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" />
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="${gaugeColor}" stroke-width="14" stroke-linecap="round"
+                  stroke-dasharray="${dashTotal}" stroke-dashoffset="${dashOffset.toFixed(1)}" style="transition: stroke-dashoffset 0.4s ease;" />
+            <text x="100" y="82" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700">
+              ${adjPeg === 9.99 ? 'N/A' : adjPeg.toFixed(2)}
+            </text>
+            <text x="100" y="100" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">
+              ADJUSTED PEG RATIO
+            </text>
+          </svg>
+          <p class="text-xs text-slate-400 text-center max-w-md mt-1">${summary}</p>
+        </div>
+
+        <!-- Checklist Breakdown -->
+        <div class="space-y-2 text-xs font-mono">
+          <div class="flex items-center justify-between bg-obsidian p-3 rounded-xl border border-slate-800">
+            <span class="text-slate-400">Auto-Classification</span>
+            <span class="text-white font-semibold">${category}</span>
+          </div>
+          <div class="flex items-center justify-between bg-obsidian p-3 rounded-xl border border-slate-800">
+            <span class="text-slate-400">Balance Sheet (D/E &lt; 0.5)</span>
+            <span class="${de < 0.5 ? 'text-emerald-400' : (de < 1.0 ? 'text-amber-300' : 'text-rose-400')} font-semibold">
+              ${de < 0.5 ? '✓ FORTRESS (' + de + ')' : (de < 1.0 ? '⚠ MODERATE (' + de + ')' : '✕ HEAVY DEBT (' + de + ')')}
+            </span>
+          </div>
+          <div class="flex items-center justify-between bg-obsidian p-3 rounded-xl border border-slate-800">
+            <span class="text-slate-400">Institutional Crowding</span>
+            <span class="${inst <= 35 ? 'text-emerald-400' : 'text-amber-300'} font-semibold">
+              ${inst <= 35 ? '✓ UNDER-OWNED (' + inst + '%)' : '⚠ CROWDED (' + inst + '%)'}
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    window.loadEvaluatorPreset = function(type) {
+      if (type === 'fast') {
+        document.getElementById('eval-name').value = 'Gabriel India (Hidden EV Play)';
+        document.getElementById('eval-pe').value = 29.5;
+        document.getElementById('eval-growth').value = 28;
+        document.getElementById('eval-div').value = 0.9;
+        document.getElementById('eval-de').value = 0.04;
+        document.getElementById('eval-inst').value = 19;
+      } else {
+        document.getElementById('eval-name').value = 'Hyped Retail Darling';
+        document.getElementById('eval-pe').value = 88;
+        document.getElementById('eval-growth').value = 19;
+        document.getElementById('eval-div').value = 0.1;
+        document.getElementById('eval-de').value = 1.35;
+        document.getElementById('eval-inst').value = 54;
+      }
+      renderEvaluator();
+    };
+
+    // =========================================================================
+    // 7. INITIALIZATION & EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Tab Switching
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          state.activeTab = target;
+
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap text-slate-400 hover:text-slate-100 border border-transparent';
+          });
+          btn.className = 'tab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`tab-${target}`).classList.remove('hidden');
+        });
+      });
+
+      // Screener Filter Listeners
+      document.getElementById('filter-ecosystem').addEventListener('change', (e) => {
+        state.screener.ecosystem = e.target.value;
+        renderScreener();
+      });
+      document.getElementById('filter-category').addEventListener('change', (e) => {
+        state.screener.category = e.target.value;
+        renderScreener();
+      });
+      document.getElementById('filter-peg').addEventListener('input', (e) => {
+        state.screener.maxPeg = parseFloat(e.target.value);
+        document.getElementById('filter-peg-val').textContent = state.screener.maxPeg.toFixed(2);
+        renderScreener();
+      });
+      document.getElementById('filter-de').addEventListener('input', (e) => {
+        state.screener.maxDe = parseFloat(e.target.value);
+        document.getElementById('filter-de-val').textContent = state.screener.maxDe.toFixed(2);
+        renderScreener();
+      });
+      document.getElementById('filter-picks-only').addEventListener('change', (e) => {
+        state.screener.picksOnly = e.target.checked;
+        renderScreener();
+      });
+      document.getElementById('screener-reset-btn').addEventListener('click', () => {
+        state.screener = { ecosystem: 'ALL', category: 'ALL', maxPeg: 3.0, maxDe: 2.0, picksOnly: false, sortBy: 'lynchScore', sortDir: 'desc' };
+        document.getElementById('filter-ecosystem').value = 'ALL';
+        document.getElementById('filter-category').value = 'ALL';
+        document.getElementById('filter-peg').value = 3.0;
+        document.getElementById('filter-peg-val').textContent = '3.00';
+        document.getElementById('filter-de').value = 2.0;
+        document.getElementById('filter-de-val').textContent = '2.00';
+        document.getElementById('filter-picks-only').checked = false;
+        renderScreener();
+      });
+
+      // Evaluator Listeners
+      ['eval-name', 'eval-pe', 'eval-growth', 'eval-div', 'eval-de', 'eval-inst'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderEvaluator);
+      });
+
+      // Close modal on backdrop click
+      document.getElementById('stock-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'stock-modal') closeStockModal();
+      });
+
+      // Initial Render
+      renderEcosystemPills();
+      renderSupplyChainCards();
+      renderEcosystemDetail();
+      renderScreener();
+      renderEvaluator();
+    });
+  </script>
+</body>
+</html>
