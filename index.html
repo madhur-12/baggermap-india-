@@ -379,10 +379,9 @@
       <span class="font-mono text-[11px] text-slate-600 shrink-0">BAGGERMAP INDIA · V1.0</span>
     </div>
   </footer>
-
   <script>
     // =========================================================================
-    // 1. CURATED NSE SUPPLY-CHAIN DATASET (24 STOCKS ACROSS 4 ECOSYSTEMS)
+    // 1. CURATED NSE SUPPLY-CHAIN DATASET (25 STOCKS ACROSS 4 ECOSYSTEMS)
     // =========================================================================
     const ECOSYSTEMS = [
       {
@@ -636,7 +635,41 @@
       return { ...s, peg, verdict, verdictClass, dotColor, lynchScore };
     }
 
-    const STOCKS = RAW_STOCKS.map(enrichStock);
+    let STOCKS = RAW_STOCKS.map(enrichStock);
+    let LIVE_UPDATED_AT = null;
+
+    // =========================================================================
+    // 2B. LIVE NSE DATA LOADER (FETCHES DAILY data.json)
+    // =========================================================================
+    async function loadLiveNSEData() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        if (!res.ok) return;
+        const live = await res.json();
+        if (!live || !live.stocks) return;
+
+        LIVE_UPDATED_AT = live.last_updated || null;
+
+        STOCKS = RAW_STOCKS.map(raw => {
+          const updated = live.stocks[raw.ticker];
+          if (!updated) return enrichStock(raw);
+          return enrichStock({
+            ...raw,
+            price: updated.price != null ? updated.price : raw.price,
+            pe: updated.pe != null ? updated.pe : raw.pe,
+            debtToEquity: updated.de != null ? updated.de : raw.debtToEquity,
+            isLive: true
+          });
+        });
+
+        renderEcosystemPills();
+        renderSupplyChainCards();
+        renderEcosystemDetail();
+        renderScreener();
+      } catch (err) {
+        console.warn('Could not load live data.json, using fallback values:', err);
+      }
+    }
 
     // =========================================================================
     // 3. STATE MANAGEMENT
@@ -726,6 +759,10 @@
         'Turnaround': 'bg-purple-500/15 text-purple-300 border-purple-500/30'
       }[s.lynchCategory] || 'bg-slate-800 text-slate-300';
 
+      const priceLabel = s.isLive
+        ? `Live NSE · ${LIVE_UPDATED_AT ? LIVE_UPDATED_AT.split(' ')[0] : 'Synced'}`
+        : 'Ref. Price';
+
       return `
         <div class="space-y-4">
           <!-- Header -->
@@ -739,7 +776,7 @@
             </div>
             <div class="text-right font-mono">
               <div class="text-lg font-bold text-white">₹${s.price.toLocaleString('en-IN')}</div>
-              <div class="text-[11px] text-slate-400">Ref. Price</div>
+              <div class="text-[11px] ${s.isLive ? 'text-emerald-400' : 'text-slate-400'}">${priceLabel}</div>
             </div>
           </div>
 
@@ -1092,13 +1129,16 @@
         if (e.target.id === 'stock-modal') closeStockModal();
       });
 
-      // Initial Render
+      // Initial Render + Load Live Daily NSE Data
       renderEcosystemPills();
       renderSupplyChainCards();
       renderEcosystemDetail();
       renderScreener();
       renderEvaluator();
+      loadLiveNSEData();
     });
   </script>
+
+
 </body>
 </html>
