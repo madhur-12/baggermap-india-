@@ -1,0 +1,105 @@
+{
+  "last_updated": "2026-12-06 15:36 UTC",
+  "stocks": {
+    "SONACOMS": {
+      "price": 958.5,
+      "pe": 79.88,
+      "de": 0.1
+    },
+    "UNOMINDA": {
+      "price": 1409.0,
+      "pe": 61.77,
+      "de": 0.37
+    },
+    "KPITTECH": {
+      "price": 511.4,
+      "pe": 26.23,
+      "de": 0.21
+    },
+    "EXIDEIND": {
+      "price": 374.85,
+      "pe": 30.45,
+      "de": 0.12
+    },
+    "GABRIEL": {
+      "price": 1445.0,
+      "pe": 67.9,
+      "de": 0.59
+    },
+    "TATAMOTORS": {
+      "price": null,
+      "pe": null,
+      "de": null
+    },
+    "APARINDS": {
+      "price": 15567.0,
+      "pe": 45.86,
+      "de": 0.12
+    },
+    "CUMMINSIND": {
+      "price": 4321.0,
+      "pe": 53.19,
+      "de": 0.0
+    },
+    "ABB": {
+      "price": 7443.0,
+      "pe": 99.43,
+      "de": 0.02
+    },
+    "TECHNOE": {
+      "price": 971.9,
+      "pe": 23.28,
+      "de": 0.01
+    },
+    "CGPOWER": {
+      "price": 815.8,
+      "pe": 93.56,
+      "de": 0.02
+    },
+    "SYRMA": {
+      "price": 1608.3,
+      "pe": 73.51,
+      "de": 0.24
+    },
+    "KAYNES": {
+      "price": 2747.0,
+      "pe": 71.69,
+      "de": 0.37
+    },
+    "AVALON": {
+      "price": 1970.3,
+      "pe": 88.99,
+      "de": 0.43
+    },
+    "AMBER": {
+      "price": 6750.0,
+      "pe": 491.98,
+      "de": 0.81
+    },
+    "DIXON": {
+      "price": 12785.0,
+      "pe": 44.62,
+      "de": 0.18
+    },
+    "BEL": {
+      "price": 420.55,
+      "pe": 48.51,
+      "de": 0.0
+    },
+    "SOLARINDS": {
+      "price": 20040.0,
+      "pe": 79.33,
+      "de": 0.22
+    },
+    "TITAGARH": {
+      "price": 743.95,
+      "pe": 46.88,
+      "de": 0.33
+    },
+    "DATAPATTNS": {
+      "price": 4409.9,
+      "pe": 102.72,
+      "de": 0.0
+    }
+  }
+}
