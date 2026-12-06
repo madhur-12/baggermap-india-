@@ -125,7 +125,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <h1 class="text-lg sm:text-xl font-bold text-white">Indian Supply-Chain Ecosystem Map</h1>
-            <p class="text-xs sm:text-sm text-slate-400">Start with an everyday Indian mega-trend, then trace down to the hidden "Picks &amp; Shovels" suppliers passing Peter Lynch's PEG &amp; balance-sheet rules.</p>
+            <p class="text-xs sm:text-sm text-slate-400">Start with an everyday Indian mega-trend, then trace down to the hidden "Picks &amp; Shovels" suppliers passing Baggermap's PEG &amp; balance-sheet rules.</p>
           </div>
           <div class="flex items-center gap-3 text-[11px] font-mono text-slate-400 shrink-0">
             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Buy Zone</span>
@@ -176,7 +176,7 @@
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">TIER 2 · PICKS &amp; SHOVELS SUPPLIERS</span>
-                <span class="text-xs text-slate-400 hidden sm:inline">The Peter Lynch hunting ground</span>
+                <span class="text-xs text-slate-400 hidden sm:inline">The Baggermap hunting ground</span>
               </div>
               <span id="tier2-count" class="text-[11px] font-mono text-slate-500"></span>
             </div>
@@ -187,7 +187,7 @@
 
         </div>
 
-        <!-- Peter Lynch Deep-Dive Panel (Sticky on Desktop) -->
+        <!-- Baggermap Deep-Dive Panel (Sticky on Desktop) -->
         <div id="ecosystem-detail-panel" class="lg:col-span-5 bg-surface border border-slate-800 rounded-2xl p-5 sticky top-24 shadow-xl">
           <!-- Populated dynamically -->
         </div>
@@ -202,7 +202,7 @@
       
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <h1 class="text-lg sm:text-xl font-bold text-white">Peter Lynch Buy-Zone Screener</h1>
+          <h1 class="text-lg sm:text-xl font-bold text-white">Baggermap Buy-Zone Screener</h1>
           <p class="text-xs sm:text-sm text-slate-400">Filter all 24 NSE ecosystem stocks by PEG Ratio, Debt-to-Equity, Lynch Category, and Supply-Chain Tier. Click any row for its 2-Minute Story.</p>
         </div>
         <button id="screener-reset-btn" class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-mono text-slate-300 hover:text-white bg-slate-900 border border-slate-700 transition">
@@ -305,7 +305,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <h1 class="text-lg sm:text-xl font-bold text-white">Street-Level Evaluator ("Invest in What You Know")</h1>
-          <p class="text-xs sm:text-sm text-slate-400">Spotted a booming brand on campus, at a mall, or on the highway? Plug its numbers from Screener.in here to run Peter Lynch's exact checklist.</p>
+          <p class="text-xs sm:text-sm text-slate-400">Spotted a booming brand on campus, at a mall, or on the highway? Plug its numbers from Screener.in here to run Baggermap's exact checklist.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="loadEvaluatorPreset('fast')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 transition">Example: Fast Grower</button>
@@ -375,7 +375,7 @@
   <footer class="border-t border-slate-800/80 bg-obsidian/90 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p class="text-center sm:text-left leading-relaxed">
-        BaggerMap India is an educational quantitative research tool modeled on Peter Lynch's <em>One Up On Wall Street</em>. Reference figures are illustrative for V1; connect live NSE data for production. Not SEBI-registered investment advice.
+        BaggerMap India is an educational quantitative research tool modeled on Baggermap's <em>One Up On Wall Street</em>. Reference figures are illustrative for V1; connect live NSE data for production. Not SEBI-registered investment advice.
       </p>
       <span class="font-mono text-[11px] text-slate-600 shrink-0">BAGGERMAP INDIA · V1.0</span>
     </div>
@@ -709,7 +709,7 @@
     ];
 
     // =========================================================================
-    // 2. PETER LYNCH SCORING ENGINE
+    // 2. Baggermap SCORING ENGINE
     // =========================================================================
     function enrichStock(s) {
       // Standard PEG = P/E ÷ 3Y EPS Growth
@@ -730,7 +730,7 @@
         dotColor = "bg-amber-400";
       }
 
-      // Compute 0-100 Peter Lynch Composite Score
+      // Compute 0-100 Baggermap Composite Score
       let pegPoints = 0;
       if (peg <= 0.9) pegPoints = 42;
       else if (peg <= 1.2) pegPoints = 36;
