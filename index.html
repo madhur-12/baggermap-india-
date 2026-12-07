@@ -1262,6 +1262,219 @@
       loadLiveNSEData();
     });
   </script>
+  <script id="nifty500-upgrade">
+    // =========================================================================
+    // NIFTY 500 SCREENER UPGRADE (SEARCH + TOGGLE + PAGINATION)
+    // =========================================================================
+    let NIFTY500_STOCKS = [];
+    const PAGE_SIZE = 50;
+    state.screener.universe = 'CURATED'; // 'CURATED' or 'NIFTY500'
+    state.screener.search = '';
+    state.screener.page = 1;
+
+    function normalizeNiftyStock(raw) {
+      const growth = raw.epsGrowth != null ? raw.epsGrowth : 0;
+      let cat = 'Slow Grower';
+      if (growth >= 20) cat = 'Fast Grower';
+      else if (growth >= 10) cat = 'Stalwart';
+      else if (growth < 0) cat = 'Turnaround';
+
+      return enrichStock({
+        ticker: raw.ticker,
+        name: raw.name || raw.ticker,
+        ecosystem: raw.sector || 'Other',
+        tier: 'Nifty 500',
+        role: raw.sector || 'NSE Listed Company',
+        price: raw.price || 0,
+        lynchCategory: cat,
+        pe: raw.pe != null ? raw.pe : 0,
+        epsGrowth3Y: growth,
+        divYield: 0,
+        debtToEquity: raw.de != null ? raw.de : 0,
+        opMargin: raw.opMargin != null ? raw.opMargin : 0,
+        instOwnership: raw.inst != null ? raw.inst : 30,
+        whyWins: `NSE Nifty 500 constituent in the ${raw.sector || 'Indian'} sector. Live metrics synced daily via yfinance.`,
+        thesisKiller: 'Review quarterly earnings, promoter pledging, and sector headwinds before investing.',
+        isLive: true
+      });
+    }
+
+    async function loadNifty500Data() {
+      try {
+        const res = await fetch('./nifty500.json?t=' + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.stocks)) {
+          NIFTY500_STOCKS = data.stocks.map(normalizeNiftyStock);
+          const btn = document.getElementById('btn-universe-nifty500');
+          if (btn) btn.textContent = `Nifty 500 (${NIFTY500_STOCKS.length})`;
+          if (state.screener.universe === 'NIFTY500') renderScreener();
+        }
+      } catch (err) {
+        console.warn('Could not load nifty500.json:', err);
+      }
+    }
+
+    // Override renderScreener to support Universe Toggle, Search, and Pagination
+    renderScreener = function () {
+      const f = state.screener;
+      const source = f.universe === 'NIFTY500' ? NIFTY500_STOCKS : STOCKS;
+      const q = (f.search || '').trim().toLowerCase();
+
+      let filtered = source.filter(s => {
+        if (q && !s.ticker.toLowerCase().includes(q) && !s.name.toLowerCase().includes(q) && !s.ecosystem.toLowerCase().includes(q)) {
+          return false;
+        }
+        if (f.universe === 'CURATED') {
+          if (f.ecosystem !== 'ALL' && s.ecosystem !== f.ecosystem) return false;
+          if (f.picksOnly && s.tier !== 'Picks & Shovels') return false;
+        }
+        if (f.category !== 'ALL' && s.lynchCategory !== f.category) return false;
+        if (s.peg > f.maxPeg && !(f.maxPeg >= 3.0 && s.peg === 9.99)) return false;
+        if (s.debtToEquity > f.maxDe) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        let valA = a[f.sortBy];
+        let valB = b[f.sortBy];
+        if (typeof valA === 'string') {
+          return f.sortDir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return f.sortDir === 'asc' ? valA - valB : valB - valA;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (f.page > totalPages) f.page = 1;
+      const start = (f.page - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+      const label = f.universe === 'NIFTY500' ? 'Nifty 500 Stocks' : 'Curated NSE Stocks';
+      document.getElementById('screener-result-count').textContent =
+        `Showing ${pageItems.length} of ${filtered.length} matching ${label} (Page ${f.page}/${totalPages})`;
+
+      const tbody = document.getElementById('screener-tbody');
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-500 font-mono">No stocks match your search or filters. Try clearing the search bar or raising Max PEG / D/E.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageItems.map(s => {
+          const pegDisplay = s.peg === 9.99 ? 'N/A' : s.peg.toFixed(2);
+          return `
+            <tr onclick="openStockModal('${s.ticker}')" class="cursor-pointer hover:bg-slate-800/50 transition-colors">
+              <td class="py-3 px-4">
+                <div class="font-mono font-bold text-white">${s.ticker}</div>
+                <div class="text-[11px] text-slate-400 truncate max-w-[150px]">${s.name}</div>
+              </td>
+              <td class="py-3 px-3 text-slate-300 whitespace-nowrap">${s.ecosystem}</td>
+              <td class="py-3 px-3">
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono ${s.tier === 'Picks & Shovels' ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/25' : 'bg-slate-800 text-slate-400'}">
+                  ${s.tier}
+                </span>
+              </td>
+              <td class="py-3 px-3 text-slate-300 whitespace-nowrap">${s.lynchCategory}</td>
+              <td class="py-3 px-3 text-right font-mono text-slate-200">${s.pe > 0 ? s.pe.toFixed(1) : 'Loss'}</td>
+              <td class="py-3 px-3 text-right font-mono ${s.epsGrowth3Y >= 20 ? 'text-emerald-400' : 'text-slate-300'}">${s.epsGrowth3Y > 0 ? '+' : ''}${s.epsGrowth3Y.toFixed(1)}%</td>
+              <td class="py-3 px-3 text-right font-mono font-bold ${s.peg <= 1.2 ? 'text-emerald-400' : (s.peg <= 2.0 ? 'text-amber-300' : 'text-rose-400')}">${pegDisplay}</td>
+              <td class="py-3 px-3 text-right font-mono ${s.debtToEquity < 0.5 ? 'text-emerald-300' : 'text-slate-300'}">${s.debtToEquity.toFixed(2)}</td>
+              <td class="py-3 px-3 text-right font-mono font-bold text-white">${s.lynchScore}</td>
+              <td class="py-3 px-4 text-right">
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-semibold border whitespace-nowrap ${s.verdictClass}">
+                  ${s.verdict}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Update Pagination Bar
+      const pagBar = document.getElementById('screener-pagination');
+      if (pagBar) {
+        pagBar.classList.toggle('hidden', totalPages <= 1);
+        document.getElementById('pag-info').textContent = `Page ${f.page} of ${totalPages}`;
+        document.getElementById('pag-prev').disabled = f.page <= 1;
+        document.getElementById('pag-next').disabled = f.page >= totalPages;
+      }
+    };
+
+    // Allow clicking any Nifty 500 stock to open the Deep Dive modal
+    window.openStockModal = function (ticker) {
+      const s = STOCKS.find(st => st.ticker === ticker) || NIFTY500_STOCKS.find(st => st.ticker === ticker);
+      if (!s) return;
+      document.getElementById('stock-modal-content').innerHTML = buildDeepDiveHTML(s);
+      const modal = document.getElementById('stock-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.setScreenerUniverse = function (mode) {
+      state.screener.universe = mode;
+      state.screener.page = 1;
+      const cBtn = document.getElementById('btn-universe-curated');
+      const nBtn = document.getElementById('btn-universe-nifty500');
+      const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      const idleCls = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian text-slate-400 border border-slate-800 hover:text-slate-200';
+      if (cBtn && nBtn) {
+        cBtn.className = mode === 'CURATED' ? activeCls : idleCls;
+        nBtn.className = mode === 'NIFTY500' ? activeCls : idleCls;
+      }
+      renderScreener();
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Inject Search Bar + Universe Switcher above the Screener table
+      const countEl = document.getElementById('screener-result-count');
+      if (countEl && !document.getElementById('screener-search-input')) {
+        const toolbar = document.createElement('div');
+        toolbar.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4';
+        toolbar.innerHTML = `
+          <div class="flex items-center gap-2">
+            <button id="btn-universe-curated" onclick="setScreenerUniverse('CURATED')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              Curated 40
+            </button>
+            <button id="btn-universe-nifty500" onclick="setScreenerUniverse('NIFTY500')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian text-slate-400 border border-slate-800 hover:text-slate-200">
+              Nifty 500 (Loading...)
+            </button>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <input id="screener-search-input" type="text" placeholder="Search ticker, company, or sector..."
+              class="w-full bg-obsidian border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 font-mono" />
+          </div>
+        `;
+        countEl.parentElement.insertBefore(toolbar, countEl);
+
+        document.getElementById('screener-search-input').addEventListener('input', (e) => {
+          state.screener.search = e.target.value;
+          state.screener.page = 1;
+          renderScreener();
+        });
+      }
+
+      // 2. Inject Pagination Controls below the Screener table
+      const tbody = document.getElementById('screener-tbody');
+      if (tbody && !document.getElementById('screener-pagination')) {
+        const tableWrap = tbody.closest('table').parentElement;
+        const pag = document.createElement('div');
+        pag.id = 'screener-pagination';
+        pag.className = 'hidden flex items-center justify-between mt-4 pt-3 border-t border-slate-800 text-xs font-mono';
+        pag.innerHTML = `
+          <button id="pag-prev" class="px-3 py-1.5 rounded-lg bg-obsidian border border-slate-700 text-slate-200 hover:border-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed">← Prev 50</button>
+          <span id="pag-info" class="text-slate-400">Page 1 of 1</span>
+          <button id="pag-next" class="px-3 py-1.5 rounded-lg bg-obsidian border border-slate-700 text-slate-200 hover:border-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed">Next 50 →</button>
+        `;
+        tableWrap.insertAdjacentElement('afterend', pag);
+
+        document.getElementById('pag-prev').addEventListener('click', () => {
+          if (state.screener.page > 1) { state.screener.page--; renderScreener(); }
+        });
+        document.getElementById('pag-next').addEventListener('click', () => {
+          state.screener.page++; renderScreener();
+        });
+      }
+
+      loadNifty500Data();
+    });
+  </script>
 
 
 </body>
