@@ -92,3 +92,5 @@ if nifty_list:
 
     nifty_results.sort(key=lambda x: x["ticker"])
     with open("nifty500.json", "w") as f:
+        json.dump({"last_updated": now_str, "stocks": nifty_results}, f)
+    print(f"Updated nifty500.json with {len(nifty_results)} stocks.")
