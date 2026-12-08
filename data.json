@@ -1,24 +1,34 @@
 {
-  "last_updated": "2026-12-07 23:54 UTC",
+  "last_updated": "2026-12-08 21:59 UTC",
   "stocks": {
     "OLAELEC": {
-      "price": 32.27,
+      "price": 31.4,
       "pe": null,
       "de": 0.59
     },
     "MOTHERSON": {
-      "price": 167.0,
-      "pe": 37.28,
+      "price": 165.0,
+      "pe": 36.83,
       "de": 0.48
     },
+    "EXIDEIND": {
+      "price": 369.75,
+      "pe": 30.04,
+      "de": 0.12
+    },
     "SONACOMS": {
-      "price": 979.0,
-      "pe": 81.58,
+      "price": 977.7,
+      "pe": 81.47,
       "de": 0.1
     },
+    "GABRIEL": {
+      "price": 1518.0,
+      "pe": 71.33,
+      "de": 0.59
+    },
     "UNOMINDA": {
-      "price": 1419.9,
-      "pe": 62.25,
+      "price": 1433.0,
+      "pe": 62.82,
       "de": 0.37
     },
     "TATAMOTORS": {
@@ -27,178 +37,168 @@
       "de": null
     },
     "KPITTECH": {
-      "price": 547.9,
-      "pe": 28.1,
+      "price": 555.75,
+      "pe": 28.5,
       "de": 0.21
     },
-    "GABRIEL": {
-      "price": 1443.5,
-      "pe": 67.83,
-      "de": 0.59
-    },
-    "EXIDEIND": {
-      "price": 369.25,
-      "pe": 30.0,
-      "de": 0.12
-    },
     "ENDURANCE": {
-      "price": 2505.4,
-      "pe": 34.66,
+      "price": 2525.7,
+      "pe": 34.94,
       "de": 0.19
     },
-    "TATAPOWER": {
-      "price": 329.0,
-      "pe": 24.44,
-      "de": 1.71
-    },
     "ARE&M": {
-      "price": 715.0,
-      "pe": 16.4,
+      "price": 714.65,
+      "pe": 16.39,
       "de": 0.08
     },
     "NTPC": {
-      "price": 328.75,
-      "pe": 10.73,
+      "price": 322.5,
+      "pe": 10.52,
       "de": 1.26
     },
+    "TATAPOWER": {
+      "price": 327.7,
+      "pe": 24.35,
+      "de": 1.71
+    },
     "CUMMINSIND": {
-      "price": 4320.0,
-      "pe": 53.18,
+      "price": 4273.5,
+      "pe": 52.6,
       "de": 0.0
     },
-    "BHARATFORG": {
-      "price": 1842.0,
-      "pe": 128.99,
-      "de": 0.68
-    },
     "APARINDS": {
-      "price": 15424.0,
-      "pe": 45.44,
+      "price": 15661.0,
+      "pe": 46.14,
       "de": 0.12
     },
+    "BHARATFORG": {
+      "price": 1967.2,
+      "pe": 137.76,
+      "de": 0.68
+    },
     "ABB": {
-      "price": 7435.0,
-      "pe": 99.32,
+      "price": 7509.5,
+      "pe": 100.31,
       "de": 0.02
+    },
+    "TECHNOE": {
+      "price": 950.05,
+      "pe": 22.76,
+      "de": 0.01
     },
     "SIEMENS": {
-      "price": 3672.0,
-      "pe": 88.85,
-      "de": 0.02
-    },
-    "CGPOWER": {
-      "price": 810.0,
-      "pe": 92.89,
+      "price": 3696.1,
+      "pe": 89.43,
       "de": 0.02
     },
     "POLYCAB": {
-      "price": 7309.0,
-      "pe": 34.83,
+      "price": 7648.0,
+      "pe": 36.44,
       "de": 0.02
     },
     "KEI": {
-      "price": 3716.6,
-      "pe": 33.67,
+      "price": 3895.0,
+      "pe": 35.29,
       "de": 0.05
     },
-    "TECHNOE": {
-      "price": 964.6,
-      "pe": 23.1,
-      "de": 0.01
+    "CGPOWER": {
+      "price": 809.95,
+      "pe": 92.88,
+      "de": 0.02
     },
     "TRITURBINE": {
-      "price": 459.6,
-      "pe": 49.0,
+      "price": 453.95,
+      "pe": 48.4,
       "de": 0.02
     },
     "DIXON": {
-      "price": 13477.0,
-      "pe": 47.04,
+      "price": 13666.0,
+      "pe": 47.7,
       "de": 0.18
     },
     "KAYNES": {
-      "price": 2723.0,
-      "pe": 71.06,
+      "price": 2743.0,
+      "pe": 70.79,
       "de": 0.37
     },
     "SYRMA": {
-      "price": 1660.0,
-      "pe": 75.87,
+      "price": 1667.0,
+      "pe": 76.19,
       "de": 0.24
     },
     "AVALON": {
-      "price": 2046.1,
-      "pe": 92.42,
+      "price": 2218.0,
+      "pe": 100.18,
       "de": 0.43
     },
     "AMBER": {
-      "price": 6834.0,
-      "pe": 498.1,
+      "price": 7100.0,
+      "pe": 517.49,
       "de": 0.81
     },
     "PGEL": {
-      "price": 563.7,
-      "pe": 74.86,
+      "price": 578.5,
+      "pe": 76.83,
       "de": 0.25
     },
-    "CYIENTDLM": {
-      "price": 875.35,
-      "pe": 82.81,
-      "de": 0.19
-    },
     "NETWEB": {
-      "price": 4355.2,
-      "pe": 68.08,
+      "price": 4429.7,
+      "pe": 69.25,
       "de": 0.16
     },
     "HAL": {
-      "price": 5445.0,
-      "pe": 37.98,
+      "price": 5505.0,
+      "pe": 38.4,
       "de": 0.0
     },
+    "CYIENTDLM": {
+      "price": 877.0,
+      "pe": 82.97,
+      "de": 0.19
+    },
+    "SOLARINDS": {
+      "price": 20250.0,
+      "pe": 80.16,
+      "de": 0.22
+    },
+    "TITAGARH": {
+      "price": 723.35,
+      "pe": 45.58,
+      "de": 0.33
+    },
     "BEL": {
-      "price": 420.9,
-      "pe": 48.1,
+      "price": 409.25,
+      "pe": 46.77,
       "de": 0.0
     },
     "RVNL": {
-      "price": 186.1,
-      "pe": 42.2,
+      "price": 187.85,
+      "pe": 42.6,
       "de": 0.43
     },
-    "TITAGARH": {
-      "price": 730.55,
-      "pe": 46.03,
-      "de": 0.33
-    },
-    "MAZDOCK": {
-      "price": 1940.0,
-      "pe": 31.91,
-      "de": 0.08
-    },
     "DATAPATTNS": {
-      "price": 4390.0,
-      "pe": 102.26,
+      "price": 4812.0,
+      "pe": 108.92,
       "de": 0.0
     },
-    "SOLARINDS": {
-      "price": 19865.0,
-      "pe": 78.64,
-      "de": 0.22
+    "MAZDOCK": {
+      "price": 1948.0,
+      "pe": 32.04,
+      "de": 0.08
     },
     "MTARTECH": {
-      "price": 7012.0,
-      "pe": 114.09,
+      "price": 7027.0,
+      "pe": 114.33,
       "de": 0.65
     },
     "PARAS": {
-      "price": 1478.1,
-      "pe": 114.4,
+      "price": 1485.0,
+      "pe": 114.94,
       "de": 0.04
     },
     "JWL": {
-      "price": 208.63,
-      "pe": 55.19,
+      "price": 207.82,
+      "pe": 54.98,
       "de": 0.49
     }
   }
